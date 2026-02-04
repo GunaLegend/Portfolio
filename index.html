@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e8edf4;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 77, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            padding: 40px;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .greeting {
+            font-size: 1.5em;
+            color: #FF8A50;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero-title {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #FF4D00, #FF8A50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 2em;
+            color: #c7d2fe;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.9s forwards;
+        }
+
+        .hero-description {
+            font-size: 1.1em;
+            color: #9ca3af;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .profile-photo {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 5px solid #FF4D00;
+            box-shadow: 0 0 50px rgba(255, 77, 0, 0.4);
+            object-fit: cover;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #FF4D00, #FF6A00);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 0, 0.3);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 77, 0, 0.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #ffffff;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF4D00, #FF6A00);
+            border-radius: 2px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: #1a1f3a;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #2d3561;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 77, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 77, 0, 0.3);
+            border-color: #FF4D00;
+        }
+
+        .skill-card h3 {
+            color: #FF8A50;
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #e0e7ff;
+        }
+
+        .skill-percentage {
+            color: #FF8A50;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            background: #2d3561;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FF4D00, #FF6A00);
+            border-radius: 6px;
+            transition: width 1.5s ease;
+            box-shadow: 0 0 10px rgba(255, 77, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+      
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background: #1a1f3a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2d3561;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 77, 0, 0.4);
+            border-color: #FF4D00;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #2d3561, #FF4D00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            color: #ffffff;
+            font-weight: 300;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover .project-image::before {
+            transform: translateX(100%);
+        }
+
+        .project-info {
+            padding: 28px;
+        }
+
+        .project-title {
+            font-size: 1.4em;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            color: #c7d2fe;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            min-height: 60px;
+        }
+
+        .project-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF4D00, #FF6A00);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(135deg, #FF6A00, #FF8A50);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(255, 77, 0, 0.4);
+        }
+
+        .assignments-categories {
+            display: grid;
+            gap: 25px;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #1a1f3a, #2d3561);
+            padding: 25px 35px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #2d3561;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background-color: transparent;
+            opacity: 0.1;
+            background: linear-gradient(180deg, #FF4D00, #FF6A00);
+            transition: width 0.3s ease;
+        }
+
+        .category-header:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .category-header:hover {
+            border-color: #FF4D00;
+            transform: translateX(5px);
+        }
+
+        .category-header.active {
+            background: linear-gradient(135deg, #FF4D00, #FF6A00);
+            border-color: #FF4D00;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .category-icon {
+            font-size: 1.8em;
+        }
+
+        .category-arrow {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+            color: #FF8A50;
+        }
+
+        .category-header.active .category-arrow {
+            transform: rotate(180deg);
+        }
+
+        .assignments-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #0f1629;
+            border-radius: 0 0 12px 12px;
+            margin-top: -10px;
+        }
+
+        .assignments-list.active {
+            max-height: 1000px;
+            padding: 25px;
+        }
+
+        .assignment-item {
+            background: #1a1f3a;
+            padding: 20px 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 3px solid #FF4D00;
+            margin-bottom: 15px;
+        }
+
+        .assignment-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .assignment-item:hover {
+            background: #2d3561;
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(255, 77, 0, 0.3);
+        }
+
+        .assignment-name {
+            font-weight: 500;
+            color: #e0e7ff;
+            font-size: 1.05em;
+        }
+
+        .assignment-link {
+            color: #FF8A50;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 20px;
+            border: 2px solid #FF4D00;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .assignment-link:hover {
+            background: linear-gradient(135deg, #FF4D00, #FF6A00);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 40px;
+            background: #0f1629;
+            color: #FF8A50;
+            border-top: 2px solid #FF4D00;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF4D00, #FF6A00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.3em;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 8px 20px rgba(255, 77, 0, 0.5);
+        }
+
+        
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="greeting"> Hello, I'm</div>
+                <h1 class="hero-title">Guna Lakshmanan</h1>
+                <h2 class="hero-subtitle">Software Developer</h2>
+                <p class="hero-description">
+                    Passionate full-stack developer specializing in creating dynamic web applications with modern
+                    technologies. I love turning complex problems into simple, beautiful, and intuitive solutions.
+                </p>
+                <a href="#" class="cta-button">Explore My Work</a>
+            </div>
+            <div class="hero-image">
+                <img src="data:image/jpeg;base64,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" class="profile-photo">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3> Frontend Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML5</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>CSS3</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>React</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="75"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3> Backend Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Java</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Node.js</span>
+                            <span class="skill-percentage">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="65"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Python</span>
+                            <span class="skill-percentage">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="60"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3> Database & Tools</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>SQL</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>DBMS</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Linux</span>
+                            <span class="skill-percentage">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="60"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">JS Project</h3>
+                        <p class="project-desc">Developed a dynamic IoT Alarm Management Dashboard inspired by the Zoho IoT platform. The application displays a real-time–style alarms list and allows users to efficiently search, filter, and sort alarms, improving visibility and faster issue identification in IoT monitoring systems.</p>
+                        <a href="#" class="project-link">View Project </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Test Management App</h3>
+                        <p class="project-desc">The Test Management Application is a web-based system designed to efficiently manage software testing activities. It helps QA teams and developers organize test cases, track execution status, manage defects, and monitor overall testing progress across multiple projects.</p>
+                        <a href="#" class="project-link">View Project </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Chat Application</h3>
+                        <p class="project-desc">WebSocket-based chat application with user rooms, message history, and file sharing. Built with Node.js and Socket.io.</p>
+                        <a href="#" class="project-link">View Project </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Data Structure </h3>
+                        <p class="project-desc"></p>
+                        <a href="#" class="project-link">View Project </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Cricket Tournament App</h3>
+                        <p class="project-desc"></p>
+                        <a href="#" class="project-link">View Project </a>
+                    </div>
+                </div>
+
+               
+            </div>
+        </section>
+
+        <section id="assignments">
+            <h2 class="section-title">Assignments & Projects</h2>
+            <div class="assignments-categories">
+                
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>Java Programming</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">Object-Oriented Programming Basics</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Data Structures Implementation</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Collections Framework Project</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Dynamic Web Project</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Orm Tool Manager</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>JavaScript Development</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">Quiz</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">DOM Manipulation Project</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">DB Connection</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">API Integration with Fetch</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Task Manager</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>HTML & CSS Design</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">Responsive Landing Page</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">CSS Grid Layout System</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Flexbox  Page</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">CSS Animations & Transitions</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Static page</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>Database Management</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">SQL Query Fundamentals</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                       
+                        <div class="assignment-item">
+                            <span class="assignment-name">Joins & Subqueries Practice</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Stored Procedures & Triggers</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                       
+                    </div>
+                </div>
+
+              
+
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>React Development</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">React Components & Props</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+
+                        <div class="assignment-item">
+                            <span class="assignment-name">Task Manager</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Markdown tool</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Map Details</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-container">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <div class="category-title">
+                            <span class="category-icon"></span>
+                            <span>Linux Administration</span>
+                        </div>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <span class="assignment-name">Basic Linux Commands</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">Shell Scripting Basics</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        <div class="assignment-item">
+                            <span class="assignment-name">File System Management</span>
+                            <a href="#" class="assignment-link">View </a>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+      
+    </footer>
+
+    <script>
+        function toggleCategory(header) {
+            const list = header.nextElementSibling;
+            header.classList.toggle('active');
+            list.classList.toggle('active');
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if (entry.target.id === 'skills') {
+                        animateSkillBars();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(function(section) {
+            observer.observe(section);
+        });
+
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(function(bar) {
+                const width = bar.getAttribute('data-width');
+                setTimeout(function() {
+                    bar.style.width = width + '%';
+                }, 100);
+            });
+        }
+
+   
+
+  
+    </script>
+</body>
+</html>
